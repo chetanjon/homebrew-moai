@@ -16,7 +16,13 @@ cask "chalant" do
   app "Chalant.app"
 
   caveats <<~EOS
-    Chalant is unsigned by choice (free and independent).
-    First open: System Settings, Privacy and Security, Open Anyway.
+    Chalant is not notarized (free and independent), so macOS challenges it
+    on first open unless it was installed without the quarantine flag:
+
+      brew install --cask chetanjon/chalant/chalant --no-quarantine
+
+    Installed the plain way instead? Open it once, click Done rather than
+    Move to Trash, then System Settings, Privacy and Security, scroll to
+    the bottom, Open Anyway.
   EOS
 end
